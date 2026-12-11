@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en-us">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Way to Stillness</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Basic&family=Englebert&family=Redaction+50:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <main>
+
+        <!-- Opening scene -->
+        <section id="opening">
+
+            <div id="door-light"></div>
+
+            <img
+                id="door"
+                src="assets/images/door_close.png"
+                alt="A closed wooden door"
+            >
+
+            <div id="white-overlay"></div>
+
+        </section>
+
+        <!-- Welcome screen -->
+        <section id="welcome">
+
+            <img
+                src="assets/images/lotus_ChatGPT.gif"
+                width="800"
+                alt="Lotus flower"
+            >
+
+            <h1>Welcome.</h1>
+
+        </section>
+
+    </main>
+
+    <script>
+        // Find the door, light layer, and white overlay
+        const door = document.getElementById("door");
+        const doorLight = document.getElementById("door-light");
+        const whiteOverlay = document.getElementById("white-overlay");
+
+        // Prevent the door from being clicked multiple times
+        let doorOpened = false;
+
+        // When the visitor clicks the door
+        door.addEventListener("click", function() {
+
+            if (doorOpened) return;
+            doorOpened = true;
+
+            // Open the door
+            door.src = "assets/images/door_open.png";
+
+            // Start the light animation
+            doorLight.classList.add("show-light");
+
+            setTimeout(function() {
+                whiteOverlay.classList.add("show-white");
+
+                setTimeout(function() {
+
+                    setTimeout(function() {
+
+                        document.getElementById("opening").style.display = "none";
+
+                        whiteOverlay.classList.remove("show-white");
+                        whiteOverlay.classList.add("hide-white");
+
+                    }, 500);
+
+                }, 1500);
+
+            }, 2000);
+
+        });
+
+        // Click the lotus screen to start the music and enter the next page
+        document.getElementById("welcome").addEventListener("click", function() {
+
+            // Remember that the music has started
+            sessionStorage.setItem("musicStarted", "true");
+
+            // Start playing the background music
+            backgroundMusic.play().catch(error => {
+                console.log("Music playback could not start:", error);
+            });
+
+            // Enter the next page
+            window.location.href = "confusion.html";
+        });
+
+    </script>
+
+    <script src="music.js"></script>
+
+</body>
+</html>

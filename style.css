@@ -1,0 +1,539 @@
+
+/* 1. Basic settings */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* 2. Page background */
+body {
+    background-color: #536a84;
+    font-family: Arial, Helvetica, sans-serif;
+    color: white;
+}
+
+/* 3. Main layout */
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 100vh;
+    padding: 30px;
+}
+
+/* 4. Lotus image */
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+}
+
+/* 5. Welcome title */
+h1 {
+    font-family: "Redaction 50", serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 3rem;
+    margin-top: 20px;
+    color: white;
+}
+
+/* 6. Question title */
+h2 {
+    font-family: "Redaction 50", serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 2rem;
+    margin-bottom: 30px;
+    color: white;
+}
+
+/* 7. Hide elements */
+.hidden {
+    display: none;
+}
+
+/* 8. Welcome section */
+#welcome {
+    cursor: pointer;
+}
+
+/* 9. Choices layout */
+.choices {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+/* 10. Choice buttons */
+button {
+    border: none;
+    background: transparent;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+/* 11. Button hover effect */
+button:hover {
+    opacity: 0.6;
+}
+
+/* Space between the three paths */
+.paths {
+    display: flex;
+    flex-direction: column;
+    gap: 45px;
+}
+
+/* Space between title and description */
+.path h2 {
+    margin-bottom: 20px;
+}
+
+main > h1 {
+    margin-bottom: 60px;
+}
+
+.ending-image {
+    margin-bottom: 40px;
+}
+
+
+/* 12. Opening scene */
+
+#opening {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+
+    background-color: #050609;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 1000;
+    overflow: hidden;
+}
+
+
+/* Opening scene */
+#opening {
+    position: fixed;
+    inset: 0;
+    background-color: #202b38;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+/* Door image */
+#door {
+    height: 90vh;
+    width: auto;
+    max-width: 90vw;
+    object-fit: contain;
+    cursor: pointer;
+}
+
+/* Warm light behind the door */
+#door-light {
+    position: absolute;
+    width: 70vw;
+    height: 70vw;
+
+    left: 20px;
+    top: 100px;
+    transform: translate(-50%, -50%);
+
+    background: radial-gradient(
+        circle,
+        rgba(255, 244, 220, 0.9) 0%,
+        rgba(255, 244, 220, 0.4) 35%,
+        rgba(255, 244, 220, 0) 70%
+    );
+
+    opacity: 0;
+    z-index: 0;
+}
+
+/* Light animation */
+#door-light.show-light {
+    animation: light-glow 3s ease-out forwards;
+}
+
+@keyframes light-glow {
+    0% {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1.5);
+    }
+}
+
+/* Full-screen warm white overlay */
+#white-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: #fffaf0;
+    opacity: 0;
+    z-index: 20;
+    pointer-events: none;
+}
+
+/* White overlay animation */
+#white-overlay.show-white {
+    animation: white-fade-in 1.5s ease-in forwards;
+}
+
+/* White overlay fade-out animation */
+#white-overlay.hide-white {
+    animation: white-fade-out 0.8s ease-out forwards;
+}
+
+@keyframes white-fade-out {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes white-fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+/* Confusion page */
+
+#confusion-page {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* Question title */
+
+#confusion-title {
+    position: absolute;
+    top: 12%;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    z-index: 2;
+}
+
+/* Floating fragments */
+
+#fragments {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 2s ease;
+}
+
+#fragments.show-fragments {
+    opacity: 1;
+}
+
+.fragment {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 1.2rem;
+
+    white-space: nowrap;
+}
+
+/* Individual positions */
+
+.fragment:nth-child(1) {
+    top: 30%;
+    left: 13%;
+    font-size: 1.5rem;
+}
+
+.fragment:nth-child(2) {
+    top: 37%;
+    right: 40%;
+    font-size: 1.2rem;
+}
+
+.fragment:nth-child(3) {
+    top: 57%;
+    left: 24%;
+    font-size: 1.35rem;
+}
+
+.fragment:nth-child(4) {
+    top: 27%;
+    right: 32%;
+    font-size: 1.1rem;
+}
+
+.fragment:nth-child(5) {
+    top: 68%;
+    right: 18%;
+    font-size: 1.5rem;
+}
+
+.fragment:nth-child(6) {
+    top: 48%;
+    left: 8%;
+    font-size: 1.15rem;
+}
+
+.fragment:nth-child(7) {
+    top: 45%;
+    left: 60%;
+    font-size: 1.1rem;
+}
+
+/* Small decorative icons */
+
+.fragment-icon {
+    color: #e8d5a8;
+    font-size: 1.4em;
+}
+
+/* Path choices */
+
+#path-choices {
+    position: absolute;
+    bottom: 10%;
+    left: 0;
+    width: 100%;
+
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    gap: 30px;
+
+    opacity: 0;
+    transition: opacity 2s ease;
+}
+
+#path-choices.show-paths {
+    opacity: 1;
+}
+
+#path-choices .path {
+    color: white;
+    text-decoration: none;
+    text-align: center;
+}
+
+
+/* Individual floating animations */
+
+.fragment {
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+.fragment:nth-child(1) {
+    animation-name: float-1;
+    animation-duration: 5s;
+}
+
+.fragment:nth-child(2) {
+    animation-name: float-2;
+    animation-duration: 7s;
+}
+
+.fragment:nth-child(3) {
+    animation-name: float-3;
+    animation-duration: 6s;
+}
+
+.fragment:nth-child(4) {
+    animation-name: float-4;
+    animation-duration: 8s;
+}
+
+.fragment:nth-child(5) {
+    animation-name: float-5;
+    animation-duration: 6.5s;
+}
+
+.fragment:nth-child(6) {
+    animation-name: float-6;
+    animation-duration: 7.5s;
+}
+
+.fragment:nth-child(7) {
+    animation-name: float-7;
+    animation-duration: 5.5s;
+}
+
+/* Floating movement */
+
+@keyframes float-1 {
+    from { transform: translate(0, 0); }
+    to { transform: translate(12px, -15px); }
+}
+
+@keyframes float-2 {
+    from { transform: translate(0, 0); }
+    to { transform: translate(-15px, 12px); }
+}
+
+@keyframes float-3 {
+    from { transform: translate(0, 0); }
+    to { transform: translate(10px, 18px); }
+}
+
+@keyframes float-4 {
+    from { transform: translate(0, 0); }
+    to { transform: translate(-12px, -18px); }
+}
+
+@keyframes float-5 {
+    from { transform: translate(0, 0); }
+    to { transform: translate(16px, -10px); }
+}
+
+@keyframes float-6 {
+    from { transform: translate(0, 0); }
+    to { transform: translate(-10px, 15px); }
+}
+
+@keyframes float-7 {
+    from { transform: translate(0, 0); }
+    to { transform: translate(13px, 12px); }
+}
+
+
+/* Next choices on Faith page */
+#next-choice {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+
+    width: 90%;
+    max-width: 600px;
+
+    text-align: center;
+    color: #536a84;
+}
+
+#next-choice p {
+    font-size: 32px;
+    margin-bottom: 45px;
+    color: #536a84;
+}
+
+#next-choice a {
+    display: block;
+    margin: 25px 0;
+
+    color: #536a84;
+    font-size: 20px;
+    text-decoration: none;
+
+    transition: opacity 0.3s ease;
+}
+
+#next-choice a:hover {
+    opacity: 0.6;
+}
+
+
+/* Paths selection page */
+
+#paths-page {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* Question title */
+
+#paths-title {
+    position: absolute;
+    top: 25%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 2s ease;
+}
+
+#paths-title.show-title {
+    opacity: 1;
+}
+
+/* Three path choices */
+
+#path-choices {
+    position: absolute;
+    top: 55%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 35px;
+
+    width: 90%;
+    opacity: 0;
+    transition: opacity 2s ease;
+}
+
+#path-choices.show-paths {
+    opacity: 1;
+}
+
+/* Individual path links */
+
+#path-choices .path {
+    color: white;
+    text-decoration: none;
+    text-align: center;
+    transition: opacity 0.3s ease;
+}
+
+#path-choices .path:hover {
+    opacity: 0.6;
+}
+
+#path-choices .path h2 {
+    margin-bottom: 10px;
+}
+
+#path-choices .path p {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.75);
+}

@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en-us">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>What brings you here?</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Basic&family=Englebert&family=Redaction+50:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <main id="confusion-page">
+
+        <!-- Question -->
+        <h1 id="confusion-title">What brings you here?</h1>
+
+
+        <!-- Floating fragments -->
+        <section id="fragments">
+
+            <div class="fragment">
+                <span class="fragment-icon">✧</span>
+                <span>Wish</span>
+            </div>
+
+            <div class="fragment">
+                <span class="fragment-icon">☁</span>
+                <span>Anxiety</span>
+            </div>
+
+            <div class="fragment">
+                <span class="fragment-icon">◉</span>
+                <span>Fear</span>
+            </div>
+
+            <div class="fragment">
+                <span class="fragment-icon">〰</span>
+                <span>Confusion</span>
+            </div>
+
+            <div class="fragment">
+                <span class="fragment-icon">♡</span>
+                <span>Longing</span>
+            </div>
+
+            <div class="fragment">
+                <span class="fragment-icon">☂</span>
+                <span>Misery</span>
+            </div>
+
+            <div class="fragment">
+                <span class="fragment-icon">＋</span>
+                <span>Something else</span>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script>
+
+        // Find the fragments
+        const fragments = document.getElementById("fragments");
+
+        // Show the floating fragments
+        setTimeout(function() {
+            fragments.classList.add("show-fragments");
+        }, 1200);
+
+        // Move to the path selection page after 5 seconds
+        setTimeout(function() {
+            window.location.href = "paths.html";
+        }, 6200);
+
+    </script>
+    <script src="music.js"></script>
+</body>
+</html>
